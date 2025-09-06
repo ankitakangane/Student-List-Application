@@ -1,0 +1,108 @@
+
+ <!-- <div class="container">
+    <h1>Student List</h1>
+    <form>
+  <div class="form-group">
+    <label for="name">Name</label>
+    <input type="text" class="form-control" id="name" placeholder="Enter name" name="inputName" [(ngModel)]="newStudent.name">
+    
+  </div>
+  <div class="form-group">
+    <label for="course">Course</label>
+    <input type="text" class="form-control" id="course" placeholder="Enter Course" name="inputCourse"  [(ngModel)]="newStudent.course">
+  </div>
+
+  <button (click)="addStudent()" type="button" id="addButn" class="btn btn-primary btn-sm">Add</button>
+</form>
+<hr>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Name</th>
+      <th scope="col">Course</th>
+      <th scope="col">Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor=" let stud of studList;  trackBy: trackById">
+      <td>{{stud.id}}</td>
+      <td>{{stud.name}}</td>
+      <td>{{stud.course}}</td>
+      <td><button  (click)="deleteStudent(stud.id)"  id="submitButton" type="button" class="btn btn-danger btn-sm">Delete</button></td>
+    </tr>
+    
+  </tbody>
+</table>
+ </div>
+ -->
+<div class="container mt-4">
+  <!-- Heading -->
+  <div class="text-center mb-4">
+    <h1 class="fw-bold text-primary">📚 Student List</h1>
+    <p class="text-muted">Manage students and their enrolled courses</p>
+  </div>
+
+  <!-- Student Form -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+      ➕ Add New Student
+    </div>
+    <div class="card-body">
+      <form class="row g-3">
+        <div class="col-md-6">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" class="form-control" id="name" placeholder="Enter name"
+            name="inputName" [(ngModel)]="newStudent.name">
+        </div>
+
+        <div class="col-md-6">
+          <label for="course" class="form-label">Course</label>
+          <input type="text" class="form-control" id="course" placeholder="Enter course"
+            name="inputCourse" [(ngModel)]="newStudent.course">
+        </div>
+
+        <div class="col-12 text-end">
+          <button (click)="addStudent()" type="button" class="btn btn-success px-4">
+            <i class="bi bi-person-plus"></i> Add Student
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Table -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-success text-white">
+      📋 Current Students
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover table-bordered mb-0">
+        <thead class="table-light">
+          <tr class="text-center">
+            <th scope="col">#ID</th>
+            <th scope="col">👤 Name</th>
+            <th scope="col">📘 Course</th>
+            <th scope="col">❌ Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let stud of studList; trackBy: trackById" class="align-middle text-center">
+            <td>{{stud.id}}</td>
+            <td>{{stud.name}}</td>
+            <td>{{stud.course}}</td>
+            <td>
+              <button (click)="deleteStudent(stud.id)" type="button"
+                class="btn btn-danger btn-sm">
+                <i class="bi bi-trash"></i> Delete
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="studList.length === 0">
+            <td colspan="4" class="text-center text-muted py-3">No students added yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
